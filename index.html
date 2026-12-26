@@ -148,9 +148,8 @@ function getAnswer(question) {
   return "Thanks for your question! I don't have that information yet. Please contact our customer support team for assistance.";
 }
 
-document.getElementById("chatForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
+document.getElementById("chatForm").addEventListener("submit", async function(event) {c
+event.preventDefault();
     const input = document.getElementById("question");
     const question = input.value.trim();
 
