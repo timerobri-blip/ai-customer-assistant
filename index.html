@@ -148,23 +148,32 @@ function getAnswer(question) {
   return "Thanks for your question! I don't have that information yet. Please contact our customer support team for assistance.";
 }
 
-document.getElementById("chatForm").addEventListener("submit", asy
-                                                nc function(event) {
-  event.preventDefault();
-  const input = document.getElementById("question");
-  const question = input.value.trim();
-  if (!question) return;
+document.getElementById("chatForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  addMessage(question, "user");
-  input.value = "";
+    const input = document.getElementById("question");
+    const question = input.value.trim();
 
-  const response = await fetch("https://customer-ai-backend.timerobri.workers.dev/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: question })
-});
-const data = await response.json();
-addMessage(data.reply || data.error || "Sorry, something went wrong.", "bot");
+    if (!question) return;
+
+    addMessage(question, "user");
+    input.value = "";
+
+    try {
+        const response = await fetch("https://customer-ai-backend.timerobri.workers.dev/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: question })
+        });
+
+        const data = await response.json();
+        addMessage(data.reply || data.error || "Sorry, something went wrong.", "bot");
+    } catch (error) {
+        addMessage("Sorry, I couldn't connect to the assistant.", "bot");
+        console.error(error);
+    }
 });
 
 function newChat() {
